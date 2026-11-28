@@ -1,117 +1,144 @@
-[![CI](https://github.com/BurakCelebi-front/job_tracking_java/actions/workflows/ci.yml/badge.svg)](https://github.com/BurakCelebi-front/job_tracking_java/actions/workflows/ci.yml)
+<div align="center">
 
-# Job Tracker
+# 📋 Job Tracker
+
+<a href="https://job-tracking-java-zeta.vercel.app/">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=3B5BDB&center=true&vCenter=true&width=640&lines=Track+every+job+application+in+one+place;Spring+Boot+4+%C2%B7+Java+21+%C2%B7+PostgreSQL;React+19+%C2%B7+TypeScript+%C2%B7+Tailwind+v4;JWT+auth+%C2%B7+Dockerized+%C2%B7+CI-tested" alt="Typing intro" />
+</a>
+
+[![CI](https://github.com/BurakCelebi-front/job_tracking_java/actions/workflows/ci.yml/badge.svg)](https://github.com/BurakCelebi-front/job_tracking_java/actions/workflows/ci.yml)
+![Java](https://img.shields.io/badge/Java_21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_4.1-6DB33F?logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-06B6D4?logo=tailwindcss&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+
+<a href="https://job-tracking-java-zeta.vercel.app/"><img src="https://img.shields.io/badge/🚀_Live_demo-3B5BDB?style=for-the-badge" alt="Live demo" /></a>
+<a href="https://job-tracking-java.onrender.com/swagger-ui/index.html"><img src="https://img.shields.io/badge/📘_API_docs_(Swagger)-85EA2D?style=for-the-badge&logoColor=black" alt="Swagger UI" /></a>
+
+<br/><br/>
+
+<img src="docs/pipeline-animation.gif" alt="Animated pipeline: a CV travels from a candidate to a company, then branches into an offer or a rejection" width="640">
+
+</div>
+
+---
+
+## 🧭 About
 
 A full-stack job application tracker: register, save the companies you're applying to, log each application, and move it through a status pipeline (**Applied → Interview → Offer / Rejected**) with a full audit trail of every status change.
 
-This is the **Java + Spring Boot** implementation of the project. It's the first of two planned backends for the same app — a companion **Python + FastAPI** version is planned next, built against the same React frontend and the same feature set, as a hands-on comparison between the two stacks.
+This is the **Java + Spring Boot** implementation. It's the first of two planned backends for the same app: a companion **Python + FastAPI** version will be built against the same React frontend and feature set, as a hands-on comparison between the two stacks.
 
-<p align="center">
-  <img src="docs/pipeline-animation.gif" alt="Animated pipeline: a CV travels from a candidate to a company, then branches into an offer or a rejection" width="640">
-</p>
+> ⏳ **Heads-up:** the live demo runs on free tiers. After ~15 minutes without traffic the backend sleeps, so the **first request can take up to a minute** to wake it up. That's not an error, just the free-tier trade-off.
 
-## Live demo
+## ✨ Features
 
-- **App**: [job-tracking-java-zeta.vercel.app](https://job-tracking-java-zeta.vercel.app/)
-- **API** (Swagger UI): [job-tracking-java.onrender.com/swagger-ui/index.html](https://job-tracking-java.onrender.com/swagger-ui/index.html)
+| | |
+|---|---|
+| 🔐 **Secure accounts** | Register / log in with BCrypt-hashed passwords and stateless JWT auth |
+| 🏢 **Companies** | Save the companies you apply to, with location and website; paginated search |
+| 📝 **Applications** | Log position, date and notes for every application; filter by status or company |
+| 🔄 **Status pipeline** | Move applications through Applied → Interview → Offer / Rejected |
+| 🕓 **Full history** | Every status change (with optional note) is recorded and shown as a timeline |
+| 📧 **Password reset** | Email link with a single-use token that expires after 1 hour |
+| 🗑️ **Account deletion** | Delete your account from **Settings** (two-step confirmation): removes all your companies, applications and history |
+| 🛡️ **Data isolation** | Ownership checks in the service layer: users can never read or change another user's data |
+| 🌗 **Dark mode** | Light / dark theme, follows your OS preference on first visit |
 
-Both run on free tiers — see [Known limitations](#known-limitations) for what that means in practice (a short wake-up delay after idle periods).
-
-## Table of contents
-
-- [Live demo](#live-demo)
-- [Screenshots](#screenshots)
-- [Tech stack](#tech-stack)
-- [Architecture](#architecture)
-- [Data model](#data-model)
-- [API endpoints](#api-endpoints)
-- [Getting started](#getting-started)
-- [Deployment](#deployment)
-- [Testing](#testing)
-- [Testing the API with Postman](#testing-the-api-with-postman)
-- [Design notes](#design-notes)
-- [Known limitations](#known-limitations)
-- [Roadmap](#roadmap)
-
-## Screenshots
+## 📸 Screenshots
 
 | Landing page (light) | Landing page (dark) |
 |---|---|
-| ![Dashboard light mode](docs/screenshots/dashboard-light.png) | ![Dashboard dark mode](docs/screenshots/dashboard-dark.png) |
+| ![Landing page light mode](docs/screenshots/dashboard-light.png) | ![Landing page dark mode](docs/screenshots/dashboard-dark.png) |
 
 | Sign in | Create an account |
 |---|---|
 | ![Login page](docs/screenshots/login.png) | ![Register page](docs/screenshots/register.png) |
 
-Every authenticated screen (dashboard, companies, applications, application detail with status history) shares the same dark-mode-aware design system shown above.
+Every authenticated screen (companies, applications, application detail with status history, settings) shares the same dark-mode-aware design system.
 
-## Tech stack
+## 🛠 Tech stack
 
-**Backend**
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=java,spring,postgres,docker,react,ts,vite,tailwind,githubactions,vercel" alt="Tech stack icons" />
+</p>
 
-- Java 21, Spring Boot 4.1.1
-- Spring Data JPA (Hibernate) + PostgreSQL
-- Spring Security with a stateless JWT filter chain (`jjwt` 0.13.0)
-- Bean Validation (`spring-boot-starter-validation`)
-- springdoc-openapi (Swagger UI)
-- Brevo HTTPS API for transactional email (password reset) — Render's free tier blocks outbound SMTP ports, so email goes out over HTTPS instead
-- Lombok
-- Maven (wrapper included — no local Maven install needed)
-- JUnit / Spring Boot Test for controller and service tests
+| Backend | Frontend |
+|---|---|
+| Java 21, Spring Boot 4.1.1 | React 19 + TypeScript |
+| Spring Data JPA (Hibernate) + PostgreSQL | Vite 6 |
+| Spring Security, stateless JWT filter (`jjwt` 0.13.0) | Tailwind CSS v4 (`@theme` tokens, class-based dark mode) |
+| Bean Validation | React Router v7 |
+| springdoc-openapi (Swagger UI) | Axios (interceptor attaches the JWT) |
+| Brevo HTTPS API for email* | pnpm |
+| Lombok · Maven wrapper · JUnit / Spring Boot Test | |
 
-**Frontend**
+<sub>* Render's free tier blocks outbound SMTP ports, so password-reset email goes out over Brevo's HTTPS API instead.</sub>
 
-- React 19 + TypeScript
-- Vite 6
-- Tailwind CSS v4 (`@theme` design tokens, class-based dark mode)
-- React Router v7
-- Axios (with a request interceptor that attaches the JWT)
-- pnpm
+## 🏗 Architecture
 
-## Architecture
-
-The backend follows a standard layered structure:
-
-```
-Controller  →  Service  →  Repository  →  Database
-   ↑              ↓
-  DTOs        Entities
+```mermaid
+flowchart LR
+    UI["⚛️ React SPA<br/>(Vercel)"] -- "REST + JWT" --> C
+    subgraph API["☕ Spring Boot API (Render · Docker)"]
+        C["Controllers"] --> S["Services"] --> R["Repositories"]
+    end
+    R --> DB[("🐘 PostgreSQL<br/>(Supabase)")]
+    S -. "password reset" .-> M["📧 Brevo"]
 ```
 
-- **Controllers** (`AuthController`, `CompanyController`, `ApplicationController`) only handle HTTP concerns — request mapping, validation, pulling the authenticated user off the `Authentication` principal — and delegate everything else to the service layer.
-- **Services** own the business rules: ownership checks (a user can only see/edit their own companies and applications), status-change auditing, and translating entities into response DTOs.
-- **Repositories** are Spring Data JPA interfaces, several of them extended with `JpaSpecificationExecutor` so the search endpoints (`/api/companies/search`, `/api/applications/search`) can filter dynamically (`CompanySpecification`, `ApplicationSpecification`) instead of hand-writing a query per filter combination.
-- **DTOs** keep entities off the wire in both directions — request DTOs carry `@NotBlank`/`@NotNull`/`@Email`/`@Size` validation, response DTOs shape exactly what the frontend consumes.
+- **Controllers** (`AuthController`, `CompanyController`, `ApplicationController`) only handle HTTP concerns (request mapping, validation, reading the authenticated user) and delegate everything else.
+- **Services** own the business rules: ownership checks, status-change auditing, account deletion, and mapping entities to response DTOs.
+- **Repositories** are Spring Data JPA interfaces; several extend `JpaSpecificationExecutor`, so the search endpoints filter dynamically (`CompanySpecification`, `ApplicationSpecification`) instead of one hand-written query per filter combination.
+- **DTOs** keep entities off the wire in both directions: request DTOs carry `@NotBlank` / `@NotNull` / `@Email` / `@Size` validation, response DTOs shape exactly what the frontend needs.
 
-**Authentication flow.** Passwords are hashed with BCrypt. On login/register, the server issues a JWT whose subject is the user's email and which expires after `jwt.expiration-ms` (configurable). `JwtAuthenticationFilter` runs once per request, validates the `Authorization: Bearer <token>` header, and — if valid — populates the Spring Security context so `Authentication.getName()` returns the caller's email everywhere downstream. `/api/auth/**` and the Swagger routes are the only endpoints that don't require a token (`SecurityConfig`); everything else does.
+<details>
+<summary><b>🔑 Authentication flow</b></summary>
 
-**Frontend state.** Two small React contexts carry cross-cutting state: `AuthContext` (JWT + email + full name, persisted to `localStorage`, with a lazy fetch of `/api/auth/me` the first time a page needs the display name) and `ThemeContext` (light/dark, toggled by adding/removing a `dark` class on `<html>`, persisted to `localStorage`, defaulting to the OS preference on first visit). A `ProtectedRoute` wrapper in `App.tsx` redirects to `/login` whenever a protected route is hit without a token.
+<br/>
 
-## Data model
+Passwords are hashed with BCrypt. On login/register the server issues a JWT whose subject is the user's email and which expires after `jwt.expiration-ms`. `JwtAuthenticationFilter` runs once per request, validates the `Authorization: Bearer <token>` header and, if valid, populates the Spring Security context, so `Authentication.getName()` returns the caller's email everywhere downstream. Only `/api/auth/**`, `/api/health` and the Swagger routes are public (`SecurityConfig`).
 
+**Frontend state.** Two small React contexts: `AuthContext` (JWT + email + full name, persisted to `localStorage`) and `ThemeContext` (light/dark via a `dark` class on `<html>`, persisted, defaulting to the OS preference). A `ProtectedRoute` wrapper redirects to `/login` when a protected route is hit without a token.
+
+</details>
+
+## 🗂 Data model
+
+```mermaid
+erDiagram
+    USER ||--o{ COMPANY : owns
+    USER ||--o{ PASSWORD_RESET_TOKEN : requests
+    COMPANY ||--o{ APPLICATION : has
+    APPLICATION ||--o{ STATUS_HISTORY : records
 ```
-User ──< Company ──< Application ──< StatusHistory
-User ──< PasswordResetToken
-```
 
-- A **User** owns many **Companies**.
-- A **Company** has many **Applications** (deleting a company with existing applications is blocked server-side).
-- An **Application** belongs to exactly one company and carries a `status` (`APPLIED`, `INTERVIEW`, `OFFER`, `REJECTED`).
-- Every status change — including the initial `APPLIED` on creation — writes a **StatusHistory** row (status, timestamp, optional note), so an application's full timeline can be reconstructed and displayed.
-- A **User** can have a pending **PasswordResetToken**, created by `/auth/forgot-password`: single-use, expires one hour after creation, and any older unused token for that user is deleted when a new one is requested.
+- A **User** owns many **Companies**; a **Company** has many **Applications** (deleting a company that still has applications is blocked server-side).
+- An **Application** carries a `status` (`APPLIED`, `INTERVIEW`, `OFFER`, `REJECTED`). Every status change, including the initial `APPLIED`, writes a **StatusHistory** row (status, timestamp, optional note), so the full timeline can be rebuilt.
+- A **PasswordResetToken** is single-use and expires one hour after creation; requesting a new one deletes any older unused token.
+- **Deleting an account** removes the user together with all of their companies, applications and status history, in one transaction.
 
-## API endpoints
+## 🔌 API endpoints
 
-All routes below are prefixed with `/api` and, except for `/api/auth/*`, require `Authorization: Bearer <token>`.
+All routes are prefixed with `/api`. Everything except `/api/auth/*` and `/api/health` requires `Authorization: Bearer <token>`.
+
+<details>
+<summary><b>Show all endpoints</b></summary>
+
+<br/>
 
 | Method | Path | Description |
 |---|---|---|
+| GET | `/health` | Public health check (also runs a DB query) |
 | POST | `/auth/register` | Create an account, returns a JWT |
 | POST | `/auth/login` | Authenticate, returns a JWT |
 | GET | `/auth/me` | Current user's id, full name, email |
-| DELETE | `/auth/me` | Delete the current user's account, and all their companies/applications |
-| POST | `/auth/forgot-password` | Request a password-reset email; always returns success so the endpoint can't be used to probe which emails are registered |
-| POST | `/auth/reset-password` | Set a new password from a valid, unexpired reset token |
+| DELETE | `/auth/me` | Delete the current user's account and all their data |
+| POST | `/auth/forgot-password` | Request a reset email; always returns success, so it can't be used to probe which emails are registered |
+| POST | `/auth/reset-password` | Set a new password from a valid, unexpired token |
 | GET | `/companies` | List the caller's companies |
 | POST | `/companies` | Create a company |
 | GET | `/companies/{id}` | Get one company (must be owned by the caller) |
@@ -123,25 +150,28 @@ All routes below are prefixed with `/api` and, except for `/api/auth/*`, require
 | GET | `/applications/{id}` | Get one application |
 | PUT | `/applications/{id}` | Update an application |
 | PATCH | `/applications/{id}/status` | Change status (writes a StatusHistory entry) |
-| GET | `/applications/{id}/status-history` | Full status timeline for an application |
+| GET | `/applications/{id}/status-history` | Full status timeline |
 | DELETE | `/applications/{id}` | Delete an application |
 | GET | `/applications/search` | Paginated search by status/company |
 
-Once the backend is running, the same contract is browsable at `http://localhost:8080/swagger-ui.html` (springdoc + a bearer-auth security scheme are already wired up in `OpenApiConfig`) — the fastest way to try an endpoint without leaving the browser.
+The same contract is browsable in **Swagger UI** at `/swagger-ui.html` (bearer-auth scheme already configured in `OpenApiConfig`).
 
-## Getting started
+</details>
 
-### Prerequisites
+## 🚀 Getting started
 
-- Java 21 (backend)
-- Node.js 20+ and pnpm (frontend)
-- PostgreSQL running locally (or reachable) with an empty database created for this project
+<details>
+<summary><b>Run it locally</b></summary>
+
+<br/>
+
+**Prerequisites:** Java 21 · Node.js 20+ and pnpm · a local PostgreSQL database for this project.
 
 ### 1. Backend
 
-`backend/src/main/resources/application.properties` is committed with working defaults for local development (`localhost:5432/job_tracking`, a placeholder JWT secret) — no real secrets live in it. Three keys instead read from environment variables (`app.brevo.api-key`, `app.mail.from`, `app.frontend-url`) and fall back to empty/localhost if unset, so the app still boots locally without them — password-reset email just won't send until you export `BREVO_API_KEY` and `MAIL_FROM`.
+`backend/src/main/resources/application.properties` is committed with local defaults (`localhost:5432/job_tracking`, a placeholder JWT secret); no real secrets live in it. Email keys (`BREVO_API_KEY`, `MAIL_FROM`, `APP_FRONTEND_URL`) come from environment variables; without them the app still boots, but password-reset email won't send.
 
-If your local Postgres setup doesn't match the committed defaults (role `db`, no password, database `job_tracking`), override them with environment variables instead of editing the committed file:
+If your Postgres setup differs from the defaults, override instead of editing the file:
 
 ```bash
 export SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/job_tracking
@@ -149,14 +179,12 @@ export SPRING_DATASOURCE_USERNAME=<your-postgres-user>
 export SPRING_DATASOURCE_PASSWORD=<your-postgres-password>
 ```
 
-Then run:
-
 ```bash
 cd backend
 ./mvnw spring-boot:run
 ```
 
-The API starts on `http://localhost:8080`. With `ddl-auto=update`, Hibernate creates/updates the schema (`app_user`, `company`, `application`, `status_history`) automatically on first run.
+The API starts on `http://localhost:8080`; Hibernate creates the schema on first run.
 
 ### 2. Frontend
 
@@ -166,82 +194,102 @@ pnpm install
 pnpm dev
 ```
 
-The app starts on `http://localhost:5173` and is already configured (`src/api/client.ts`) to call the backend at `http://localhost:8080`. CORS is pre-configured on the backend (`SecurityConfig`) to allow exactly that origin.
+Open `http://localhost:5173`, sign up and start tracking. CORS on the backend already allows this origin.
 
-Open `http://localhost:5173`, sign up, and start tracking applications.
+</details>
 
-## Deployment
+## ☁️ Deployment
 
-The [live demo](#live-demo) above runs across three free-tier services. This is how it's wired together:
+```mermaid
+flowchart LR
+    V["▲ Vercel<br/>React frontend"] -->|VITE_API_URL| R["Render<br/>Spring Boot · Docker"]
+    R -->|JDBC pooler| S[("Supabase<br/>PostgreSQL")]
+    G["⚙️ GitHub Actions<br/>keep-alive, every 3 days"] -.->|GET /api/health| R
+```
 
-**Database — Supabase.** A Supabase project provides the Postgres instance. Its pooled connection string (Session pooler, `aws-0-<region>.pooler.supabase.com:5432`) is split into the three JDBC variables below.
+<details>
+<summary><b>Deployment details & environment variables</b></summary>
 
-**Backend — Render.** Deployed as a Docker-based Web Service from `backend/Dockerfile` (`eclipse-temurin:21`), with `backend` as the service's root directory. Render assigns the listening port at runtime via `$PORT`, so the start command passes it through explicitly: `java -jar target/*.jar --server.port=$PORT`.
+<br/>
 
-Environment variables (Spring maps `SCREAMING_SNAKE_CASE` env vars to the equivalent dotted `application.properties` key automatically):
+**Database: Supabase.** The pooled connection string (Session pooler) is split into the three JDBC variables below.
+
+**Backend: Render.** Docker-based Web Service from `backend/Dockerfile` (`eclipse-temurin:21`), started with `java -jar target/*.jar --server.port=$PORT`.
 
 | Variable | Value |
 |---|---|
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://<supabase-pooler-host>:5432/postgres` |
-| `SPRING_DATASOURCE_USERNAME` | Supabase pooler username, `postgres.<project-ref>` |
-| `SPRING_DATASOURCE_PASSWORD` | the database password set when creating the Supabase project |
+| `SPRING_DATASOURCE_USERNAME` | `postgres.<project-ref>` |
+| `SPRING_DATASOURCE_PASSWORD` | the Supabase database password |
 | `SPRING_JPA_HIBERNATE_DDL_AUTO` | `update` |
-| `JWT_SECRET` | a long random string, generated once for this deployment |
+| `JWT_SECRET` | a long random string |
 | `JWT_EXPIRATION_MS` | `86400000` |
-| `CORS_ALLOWED_ORIGINS` | comma-separated allowed origins, e.g. `http://localhost:5173,https://<your-frontend>.vercel.app` |
-| `BREVO_API_KEY` | API key from Brevo → SMTP & API → API Keys (not the SMTP credentials — Render blocks SMTP ports) |
+| `CORS_ALLOWED_ORIGINS` | e.g. `http://localhost:5173,https://<your-frontend>.vercel.app` |
+| `BREVO_API_KEY` | Brevo API key (not SMTP credentials) |
 | `MAIL_FROM` | a sender address verified in Brevo |
-| `APP_FRONTEND_URL` | the deployed frontend's URL, used to build the password-reset link sent by email |
+| `APP_FRONTEND_URL` | deployed frontend URL, used in the reset link |
 
-**Frontend — Vercel.** Deployed with `frontend` as the root directory; Vite is auto-detected, so build command and output directory need no changes. One environment variable:
+**Frontend: Vercel.** Root directory `frontend`, Vite auto-detected. One variable: `VITE_API_URL` = the Render backend URL.
 
-| Variable | Value |
-|---|---|
-| `VITE_API_URL` | the Render backend's URL, e.g. `https://job-tracking-java.onrender.com` |
+**No hardcoded URLs.** The frontend reads `VITE_API_URL` at build time; the backend reads `CORS_ALLOWED_ORIGINS` at runtime. Moving either service is an environment-variable change, not a code change.
 
-**How the two sides find each other.** Neither URL is hardcoded. The frontend reads `VITE_API_URL` at build time (`src/api/client.ts`); the backend reads `CORS_ALLOWED_ORIGINS` at runtime (`SecurityConfig.java`) and only accepts requests from the origins listed there. Moving either service to a new URL later is an environment variable update, not a code change.
+**Keep-alive.** A scheduled GitHub Actions workflow (`keep-alive.yml`) calls `/api/health` every 3 days, so the free Supabase project never pauses from inactivity.
 
-## Testing
+</details>
 
-The backend has controller and service tests for all three feature areas:
+## 🧪 Testing
 
 ```bash
 cd backend
 ./mvnw test
 ```
 
-Covers: `AuthControllerTest`, `AuthServiceTest`, `CompanyControllerTest`, `CompanyServiceTest`, `ApplicationControllerTest`, `ApplicationServiceTest`, plus a context-load smoke test (`JobTrackingApplicationTests`).
+Controller and service tests for all three feature areas: `AuthControllerTest`, `AuthServiceTest`, `CompanyControllerTest`, `CompanyServiceTest`, `ApplicationControllerTest`, `ApplicationServiceTest`, plus a context-load smoke test. The suite runs in **GitHub Actions on every push**.
 
-The same suite runs in CI (GitHub Actions) on every push.
+<details>
+<summary><b>Try the API with Postman</b></summary>
 
-## Testing the API with Postman
+<br/>
 
-1. `POST /api/auth/register` with a JSON body (`fullname`, `email`, `password`) → copy the `token` from the response.
-2. In Postman, set that token as a collection/environment variable (e.g. `{{token}}`) and add an `Authorization: Bearer {{token}}` header (or the Bearer Token auth type) to every other request.
-3. From there, `POST /api/companies` to create a company, then `POST /api/applications` with that company's id, then `PATCH /api/applications/{id}/status` to move it through the pipeline and watch `GET /applications/{id}/status-history` grow.
-4. Swagger UI (`/swagger-ui.html`) exposes the same "Authorize" flow visually if you'd rather not hand-manage headers.
+1. `POST /api/auth/register` with `fullname`, `email`, `password` → copy the `token`.
+2. Save it as `{{token}}` and add `Authorization: Bearer {{token}}` to the other requests.
+3. `POST /api/companies` → `POST /api/applications` with that company's id → `PATCH /api/applications/{id}/status` and watch `GET /applications/{id}/status-history` grow.
+4. Or use Swagger UI's **Authorize** button instead of managing headers by hand.
 
-## Design notes
+</details>
 
-A few deliberate choices worth calling out:
+## 💡 Design notes
 
-- **Stateless auth, JWT in `localStorage`.** Simple for a project this size; a production app would want an httpOnly cookie and refresh-token rotation instead (see [Known limitations](#known-limitations)).
-- **Ownership enforced in the service layer**, not just by hiding UI — every company/application lookup is scoped by the caller's id (`findByIdAndOwner`, `findByIdAndUser`), so one user can never read or modify another user's data even by guessing an id.
-- **Dark mode is a CSS variable swap, not a second stylesheet.** Tailwind v4's `@theme` block defines the design tokens once; a `.dark` class on `<html>` overrides the same variable names, so every component that uses `bg-paper`/`text-ink`/etc. is dark-mode-aware for free.
-- **The animated pipeline on the dashboard** (candidate → company → offer/rejection, shown above) is hand-built SVG + SMIL (`<animateMotion>`), not a GIF or a JS animation library — it's a few KB and fully CSS/SVG driven.
-- **English-only UI.** The app was originally built with mixed Turkish/English copy; it was fully translated to English so it reads consistently for any audience reviewing the project.
+- **Ownership enforced in the service layer,** not just by hiding UI: every lookup is scoped by the caller (`findByIdAndOwner`, `findByIdAndUser`), so guessing an id never exposes someone else's data.
+- **Account deletion is transactional:** status history, applications, companies and the user are removed together, so no orphaned rows are left behind.
+- **No user enumeration:** `forgot-password` returns the same response whether or not the email exists.
+- **Dark mode is a CSS variable swap,** not a second stylesheet: Tailwind v4's `@theme` defines tokens once, and a `.dark` class overrides the same variable names.
+- **The animated pipeline** on the landing page is hand-built SVG + SMIL (`<animateMotion>`): a few KB, no animation library.
 
-## Known limitations
+## ⚠️ Known limitations
 
 Being upfront about what's intentionally out of scope for a learning/comparison project:
 
-- `UserController` (`/api/users/me`) and `AuthController` (`/api/auth/me`) currently duplicate the same "current user" lookup — a leftover from iterating on the `/me` endpoint. Harmless, but should be collapsed into one.
-- No refresh tokens — a JWT simply expires after `jwt.expiration-ms` and the user has to log in again.
+- `UserController` (`/api/users/me`) and `AuthController` (`/api/auth/me`) duplicate the same "current user" lookup; should be collapsed into one.
+- No refresh tokens: a JWT simply expires and the user logs in again. JWT is kept in `localStorage`; production would use an httpOnly cookie with refresh-token rotation.
 - No rate limiting or account lockout on login.
-- `spring.jpa.hibernate.ddl-auto=update` is used for the live demo's database too; a real deployment would use versioned migrations (Flyway/Liquibase) instead.
-- CI (GitHub Actions) runs the test suite on every push; it doesn't deploy — Render and Vercel redeploy on push independently.
-- The live demo runs on free tiers: Render's free Web Service spins down after ~15 minutes without traffic, so the first request after a while takes about a minute to wake it back up (not a failure — just the free-tier trade-off). Supabase pauses a free project after a week of total inactivity, restorable with one click from its dashboard.
+- `ddl-auto=update` is used in the live demo too; a real deployment would use versioned migrations (Flyway/Liquibase).
+- CI runs tests but doesn't deploy; Render and Vercel redeploy on push independently.
+- Free tiers: the backend sleeps after ~15 minutes idle, so the first request can take about a minute.
 
-## Roadmap
+## 🗺 Roadmap
 
-This repository is the **Java/Spring Boot** half of a two-part comparison. Once it's fully polished, the same product (same data model, same React frontend, same feature set) will be rebuilt with a **Python/FastAPI** backend, to make an informed, hands-on decision between the two stacks for future backend work.
+- [x] Java / Spring Boot backend with JWT auth, search and status history
+- [x] React + TypeScript frontend with dark mode
+- [x] Dockerized deploy (Vercel · Render · Supabase) + CI tests
+- [x] Password reset and account deletion
+- [ ] Flyway migrations and login rate limiting
+- [ ] **Python / FastAPI backend**: same data model, same frontend, side-by-side comparison
+
+---
+
+<div align="center">
+
+Built by **Burak Çelebi** · [LinkedIn](https://www.linkedin.com/in/burakkcelebi/) · [GitHub](https://github.com/BurakCelebi-front)
+
+</div>
