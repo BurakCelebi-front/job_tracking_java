@@ -107,6 +107,7 @@ public class AuthService {
         List<Company> companies = companyRepository.findByOwner(user);
         companyRepository.deleteAll(companies);
 
+        passwordResetTokenRepository.deleteByUser(user);
         userRepository.delete(user);
     }
 
